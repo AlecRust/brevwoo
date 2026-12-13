@@ -17,15 +17,5 @@ delete_option( 'brevwoo_default_lists' );
 delete_option( 'brevwoo_order_status' );
 delete_option( 'brevwoo_debug_logging' );
 
-// Delete WooCommerce product meta.
-if ( class_exists( 'WooCommerce' ) ) {
-	$args     = array(
-		'post_type'      => 'product',
-		'posts_per_page' => -1,
-		'fields'         => 'ids',
-	);
-	$products = get_posts( $args );
-	foreach ( $products as $product_id ) {
-		delete_post_meta( $product_id, '_brevwoo_product_lists' );
-	}
-}
+// Remove BrevWoo list assignments even if WooCommerce was uninstalled first.
+delete_post_meta_by_key( '_brevwoo_product_lists' );

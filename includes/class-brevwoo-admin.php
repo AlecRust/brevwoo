@@ -18,7 +18,7 @@ class BrevWoo_Admin {
 	/**
 	 * The plugin ID.
 	 *
-	 * @var string $plugin_name The ID of this plugin.
+	 * @var non-falsy-string $plugin_name The ID of this plugin.
 	 */
 	private $plugin_name;
 
@@ -39,7 +39,7 @@ class BrevWoo_Admin {
 	/**
 	 * WooCommerce logger.
 	 *
-	 * @var \WC_Logger|object|null
+	 * @var WC_Logger_Interface|null
 	 */
 	protected $wc_logger;
 
@@ -53,8 +53,8 @@ class BrevWoo_Admin {
 	/**
 	 * Initialize the class and set its properties.
 	 *
-	 * @param string $plugin_name The name of this plugin.
-	 * @param string $version     The version of this plugin.
+	 * @param non-falsy-string $plugin_name The name of this plugin.
+	 * @param string           $version     The version of this plugin.
 	 */
 	public function __construct( $plugin_name, $version ) {
 		$this->plugin_name = $plugin_name;
@@ -65,8 +65,6 @@ class BrevWoo_Admin {
 	/**
 	 * Initialize the API client.
 	 *
-	 * @SuppressWarnings(MissingImport)
-	 *
 	 * @return void
 	 */
 	private function initialize_api_client() {
@@ -74,7 +72,7 @@ class BrevWoo_Admin {
 		if ( ! empty( $brevo_api_key ) ) {
 			try {
 				require_once plugin_dir_path( __FILE__ ) . 'class-brevwoo-apiclient.php';
-				$this->api_client = new \BrevWoo_ApiClient( $brevo_api_key );
+				$this->api_client = new BrevWoo_ApiClient( $brevo_api_key );
 			} catch ( Throwable $e ) {
 				$this->api_client = null;
 				// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
@@ -645,7 +643,7 @@ class BrevWoo_Admin {
 	/**
 	 * Save selected Brevo lists to product meta.
 	 *
-	 * @param mixed $product The product being saved.
+	 * @param WC_Product $product The product being saved.
 	 * @return void
 	 */
 	public function save_product_lists( $product ) {
@@ -736,7 +734,7 @@ class BrevWoo_Admin {
 	 */
 	public function process_wc_order( $order_id ) {
 		$order = wc_get_order( $order_id );
-		if ( ! $order ) {
+		if ( ! $order instanceof WC_Order ) {
 			return;
 		}
 		$default_lists = array_map(
@@ -745,6 +743,10 @@ class BrevWoo_Admin {
 		);
 
 		foreach ( $order->get_items() as $item ) {
+			if ( ! $item instanceof WC_Order_Item_Product ) {
+				continue;
+			}
+
 			$product_id     = $item->get_product_id();
 			$product_lists  = get_post_meta(
 				$product_id,
@@ -845,7 +847,7 @@ class BrevWoo_Admin {
 	/**
 	 * Create or update a Brevo contact, including the list IDs to add them to.
 	 *
-	 * @param mixed      $order The WooCommerce order object.
+	 * @param WC_Order   $order The WooCommerce order object.
 	 * @param array<int> $list_ids The list IDs to add the contact to.
 	 * @return void
 	 */
@@ -943,7 +945,8 @@ class BrevWoo_Admin {
 		}
 
 		try {
-			$this->api_client->get_lists( 1, 0 );
+			// Reuse the full page of lists when rendering the settings field.
+			$this->api_client->get_lists();
 			$message =
 				'<p><strong>' .
 				esc_html__( 'Successfully connected to Brevo', 'brevwoo' ) .

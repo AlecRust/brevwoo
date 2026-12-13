@@ -14,7 +14,7 @@ class BrevWoo {
 	/**
 	 * Unique identifier of this plugin.
 	 *
-	 * @var string $plugin_name The string used to uniquely identify this plugin.
+	 * @var non-falsy-string $plugin_name The string used to uniquely identify this plugin.
 	 */
 	protected $plugin_name;
 
@@ -54,8 +54,6 @@ class BrevWoo {
 
 	/**
 	 * Register hooks related to the admin area functionality.
-	 *
-	 * @SuppressWarnings(MissingImport)
 	 *
 	 * @return void
 	 */
@@ -123,7 +121,7 @@ class BrevWoo {
 	/**
 	 * Utility returning plugin name uniquely identifying it.
 	 *
-	 * @return string The name of the plugin.
+	 * @return non-falsy-string The name of the plugin.
 	 */
 	public function get_plugin_name() {
 		return $this->plugin_name;

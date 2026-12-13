@@ -12,18 +12,19 @@
 	],
 	"require": {
 		"php": ">=8.2",
-		"getbrevo/brevo-php": "^4.0",
-		"guzzlehttp/guzzle": "^7.0"
+		"getbrevo/brevo-php": "^6.0",
+		"guzzlehttp/guzzle": "^8.7"
 	},
 	"require-dev": {
-		"phpro/grumphp": "*",
+		"php-stubs/woocommerce-stubs": "*",
 		"phpmd/phpmd": "*",
+		"phpro/grumphp": "*",
+		"phpstan/phpstan": "*",
 		"povils/phpmnd": "*",
 		"squizlabs/php_codesniffer": "*",
-		"phpstan/phpstan": "*",
 		"szepeviktor/phpstan-wordpress": "*",
-		"wp-coding-standards/wpcs": "*",
-		"woocommerce/woocommerce-sniffs": "*"
+		"woocommerce/woocommerce-sniffs": "*",
+		"wp-coding-standards/wpcs": "*"
 	},
 	"config": {
 		"platform": {

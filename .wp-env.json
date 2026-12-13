@@ -1,11 +1,19 @@
 {
+	"$schema": "https://schemas.wp.org/trunk/wp-env.json",
 	"testsEnvironment": false,
-	"core": "WordPress/WordPress",
-	"plugins": [
-		".",
-		"https://downloads.wordpress.org/plugin/woocommerce.latest-stable.zip",
-		"https://downloads.wordpress.org/plugin/plugin-check.latest-stable.zip",
-		"https://downloads.wordpress.org/plugin/mailin.latest-stable.zip",
-		"https://downloads.wordpress.org/plugin/woocommerce-sendinblue-newsletter-subscription.latest-stable.zip"
-	]
+	"core": "https://wordpress.org/latest.zip",
+	"phpVersion": "8.6",
+	"config": {
+		"WP_MEMORY_LIMIT": "512M"
+	},
+	"mappings": {
+		"wp-content/plugins/woocommerce": "https://downloads.wordpress.org/plugin/woocommerce.latest-stable.zip",
+		"wp-content/plugins/brevwoo": ".",
+		"wp-content/plugins/plugin-check": "https://downloads.wordpress.org/plugin/plugin-check.latest-stable.zip",
+		"wp-content/plugins/mailin": "https://downloads.wordpress.org/plugin/mailin.latest-stable.zip",
+		"wp-content/plugins/woocommerce-sendinblue-newsletter-subscription": "https://downloads.wordpress.org/plugin/woocommerce-sendinblue-newsletter-subscription.latest-stable.zip"
+	},
+	"lifecycleScripts": {
+		"afterStart": "wp-env run cli wp plugin activate --context=cli woocommerce brevwoo plugin-check mailin woocommerce-sendinblue-newsletter-subscription"
+	}
 }

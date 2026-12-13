@@ -2,8 +2,8 @@ grumphp:
     tasks:
         phpcs:
             standard: ['WordPress', 'WooCommerce']
-        phpmd:
-            ruleset: ['cleancode', 'naming']
+        phpmd3:
+            ruleset: ['phpmd.yml']
         phpmnd:
         phpstan:
             memory_limit: 512M

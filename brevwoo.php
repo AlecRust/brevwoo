@@ -5,8 +5,8 @@
  * Description:       Add WooCommerce customers to Brevo on product purchase.
  * Version:           3.0.3
  * Requires at least: 6.4
- * Tested up to:      6.9
  * Requires PHP:      8.2
+ * Requires Plugins:  woocommerce
  * Author:            Alec Rust
  * Author URI:        https://www.alecrust.com/
  * Developer:         Alec Rust
@@ -14,7 +14,7 @@
  * Text Domain:       brevwoo
  *
  * WC requires at least: 5.5.0
- * WC tested up to: 9.8.4
+ * WC tested up to: 11.3.2
  *
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
@@ -48,8 +48,6 @@ require_once plugin_dir_path( __FILE__ ) . 'includes/class-brevwoo.php';
  * Declare plugin compatibility with WC HPOS.
  * https://github.com/woocommerce/woocommerce/wiki/High-Performance-Order-Storage-Upgrade-Recipe-Book
  *
- * @SuppressWarnings(PHPMD.StaticAccess)
- *
  * @return void
  */
 add_action(
@@ -65,7 +63,6 @@ add_action(
  * Begin plugin execution.
  *
  * @return void
- * @SuppressWarnings(MissingImport)
  */
 function brevwoo_init() {
 	$plugin = new BrevWoo();

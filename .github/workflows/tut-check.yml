@@ -22,4 +22,6 @@ jobs:
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
               with:
-                  file-paths: .cliff/cliff-readme-txt.toml
+                  file-paths: |
+                      .cliff/cliff-readme-txt.toml
+                      readme.txt

@@ -12,14 +12,14 @@
 		"release": "GITHUB_TOKEN=${GITHUB_TOKEN:-$(gh auth token)} release-it --ci",
 		"prepare": "husky"
 	},
-	"packageManager": "npm@11.11.0",
+	"packageManager": "npm@12.2.3",
 	"devDependencies": {
-		"@release-it/bumper": "^7.0.5",
-		"@wordpress/env": "^11.0.0",
-		"@wordpress/prettier-config": "^4.40.0",
+		"@release-it/bumper": "^8.0.1",
+		"@wordpress/env": "^12.3.0",
+		"@wordpress/prettier-config": "^5.3.0",
 		"husky": "^9.1.7",
-		"lint-staged": "^16.2.7",
-		"prettier": "^3.8.1",
-		"release-it": "^19.2.4"
+		"lint-staged": "^17.7.0",
+		"prettier": "^3.10.2",
+		"release-it": "^21.2.0"
 	}
 }

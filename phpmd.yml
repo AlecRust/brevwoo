@@ -1,0 +1,9 @@
+threads: 1
+rules:
+    - ref: rulesets/cleancode.xml
+      exclude:
+          - MissingImport
+    - ref: rulesets/cleancode.xml/MissingImport
+      properties:
+          ignore-global: true
+    - ref: rulesets/naming.xml

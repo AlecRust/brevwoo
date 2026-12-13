@@ -15,6 +15,7 @@
 .prettierrc.js
 .release-it.json
 .wp-env.json
+phpmd.yml
 CHANGELOG.md
 composer.lock
 grumphp.yml
@@ -27,8 +28,10 @@ README.md
 vendor/getbrevo/brevo-php/.fern
 vendor/getbrevo/brevo-php/.fernignore
 vendor/getbrevo/brevo-php/.github
+vendor/getbrevo/brevo-php/.gitattributes
 vendor/getbrevo/brevo-php/banner.png
 vendor/getbrevo/brevo-php/changelog.md
+vendor/getbrevo/brevo-php/CONTRIBUTING.md
 vendor/getbrevo/brevo-php/phpstan.neon
 vendor/getbrevo/brevo-php/phpunit.xml
 vendor/getbrevo/brevo-php/reference.md
@@ -36,3 +39,8 @@ vendor/getbrevo/brevo-php/README.md
 vendor/getbrevo/brevo-php/test
 vendor/getbrevo/brevo-php/tests
 vendor/getbrevo/brevo-php/wiremock
+vendor/guzzlehttp/*/AGENTS.md
+vendor/guzzlehttp/*/CLAUDE.md
+vendor/guzzlehttp/*/docs
+vendor/guzzlehttp/*/UPGRADING.md
+vendor/php-http/discovery/.php-cs-fixer.php

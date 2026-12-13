@@ -32,14 +32,16 @@ Once activated, add your [Brevo API key](https://developers.brevo.com/docs/getti
 
 Ensure you have the following installed:
 
-- [Node.js](https://nodejs.org/)
+- [Node.js](https://nodejs.org/) 26 LTS with npm 12
 - [Composer](https://getcomposer.org/)
 - [Docker](https://www.docker.com/)
 
 Start a WordPress instance for developing this plugin:
 
-1. `npm install`
+1. `npm ci`
 2. `composer install`
 3. `npm run env start`
 
-Login at `http://localhost:8080/wp-admin` with username `admin` and password `password`.
+Log in at `http://localhost:8888/wp-admin` with username `admin` and password `password`.
+
+Run `npm run lint` to check formatting and PHP code. Use `npm run env -- start --update` to refresh WordPress and the configured plugins, and `npm run env stop` to stop the site.

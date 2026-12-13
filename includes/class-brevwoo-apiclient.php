@@ -11,6 +11,7 @@ use Brevo\Brevo;
 use Brevo\Contacts\Requests\CreateContactRequest;
 use Brevo\Contacts\Requests\GetFoldersRequest;
 use Brevo\Contacts\Requests\GetListsRequest;
+use Brevo\Exceptions\BrevoException;
 
 /**
  * API client used to interact with Brevo.
@@ -44,7 +45,7 @@ class BrevWoo_ApiClient {
 	 * @param string $api_key Brevo API key.
 	 */
 	public function __construct( $api_key ) {
-		$this->client        = new Brevo( $api_key );
+		$this->client        = new Brevo( apiKey: $api_key );
 		$this->lists_cache   = null;
 		$this->folders_cache = null;
 	}
@@ -54,9 +55,13 @@ class BrevWoo_ApiClient {
 	 * https://developers.brevo.com/reference/getaccount
 	 *
 	 * @return array<string, string>
+	 * @throws BrevoException If Brevo returns no account data.
 	 */
 	public function get_account() {
 		$account = $this->client->account->getAccount();
+		if ( null === $account ) {
+			throw new BrevoException( 'Empty Brevo account response.' );
+		}
 		// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
 		$company_name = strval( $account->companyName );
 		return array(
@@ -72,6 +77,7 @@ class BrevWoo_ApiClient {
 	 * @param int $limit  Number of lists to fetch per page (50 max).
 	 * @param int $offset Offset for fetching lists.
 	 * @return array<int, array{id:int,name:string,folderId:int}>
+	 * @throws BrevoException If Brevo returns an empty response.
 	 */
 	public function get_lists( $limit = 50, $offset = 0 ) {
 		if ( is_array( $this->lists_cache ) ) {
@@ -92,6 +98,10 @@ class BrevWoo_ApiClient {
 					)
 				)
 			);
+
+			if ( null === $response ) {
+				throw new BrevoException( 'Empty Brevo lists response.' );
+			}
 
 			if ( null !== $response->count ) {
 				$expected_count = intval( $response->count );
@@ -140,6 +150,7 @@ class BrevWoo_ApiClient {
 	 * @param int $limit  Number of folders to fetch per page (50 max).
 	 * @param int $offset Offset for fetching folders.
 	 * @return array<int, array{id:int,name:string}>
+	 * @throws BrevoException If Brevo returns an empty response.
 	 */
 	public function get_folders( $limit = 50, $offset = 0 ) {
 		if ( is_array( $this->folders_cache ) ) {
@@ -160,6 +171,10 @@ class BrevWoo_ApiClient {
 					)
 				)
 			);
+
+			if ( null === $response ) {
+				throw new BrevoException( 'Empty Brevo folders response.' );
+			}
 
 			if ( null !== $response->count ) {
 				$expected_count = intval( $response->count );
@@ -226,7 +241,8 @@ class BrevWoo_ApiClient {
 		);
 
 		return array(
-			'id' => $response->id,
+			// Updating an existing contact can return HTTP 204 with no body.
+			'id' => $response?->id,
 		);
 	}
 }
