@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+#### [3.0.4](https://github.com/AlecRust/brevwoo/releases/tag/3.0.4)
+
+> 13 December 2026
+
+- Update Brevo integration and dependencies for WordPress 7.2 and WooCommerce 11.3 [`e9654a5`](https://github.com/AlecRust/brevwoo/commit/e9654a5e1d1512c948b17d2406640339507d6c00)
+- Bump actions/setup-node from 6 to 7 (#22) [`819002f`](https://github.com/AlecRust/brevwoo/commit/819002f0d78cd3d7b876b20f2d9835bd06dfdfe2)
+- Bump actions/checkout from 6 to 7 (#19) [`f3c4f45`](https://github.com/AlecRust/brevwoo/commit/f3c4f45c816044943f66af9fd802474241808d16)
+- Clean up Brevo status check [`f36b546`](https://github.com/AlecRust/brevwoo/commit/f36b5460fb5d899b5f02c5d002929ff57dab1a55)
+
 #### [3.0.3](https://github.com/AlecRust/brevwoo/releases/tag/3.0.3)
 
 > 26 February 2026

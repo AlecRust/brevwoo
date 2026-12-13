@@ -3,7 +3,7 @@ Contributors:      alecrust
 Tags:              marketing, automation, sendinblue, brevo, woocommerce
 Requires at least: 6.4
 Tested up to:      7.2
-Stable tag:        3.0.3
+Stable tag:        3.0.4
 Requires PHP:      8.2
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
@@ -71,6 +71,13 @@ You may or may not need any of the three plugins, check the features of each to 
 3. View optional debug entries in WooCommerce logs.
 
 == Changelog ==
+
+= 3.0.4 - 2026-12-13 =
+
+* Update Brevo integration and dependencies for WordPress 7.2 and WooCommerce 11.3
+* Bump actions/setup-node from 6 to 7 (#22)
+* Bump actions/checkout from 6 to 7 (#19)
+* Clean up Brevo status check
 
 = 3.0.3 - 2026-02-26 =
 

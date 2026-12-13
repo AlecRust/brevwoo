@@ -1,5 +1,11 @@
 == Changelog ==
 
+2026-12-13 - version 3.0.4
+* Update Brevo integration and dependencies for WordPress 7.2 and WooCommerce 11.3
+* Bump actions/setup-node from 6 to 7 (#22)
+* Bump actions/checkout from 6 to 7 (#19)
+* Clean up Brevo status check
+
 2026-02-26 - version 3.0.3
 * Fix Brevo connection status check
 
